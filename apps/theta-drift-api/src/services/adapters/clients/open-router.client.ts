@@ -1,4 +1,5 @@
 import { OpenRouter } from '@openrouter/sdk';
+import type { ChatResult } from '@openrouter/sdk/models';
 import { Injectable, Logger } from '@nestjs/common';
 import { Observable, from, map, tap } from 'rxjs';
 import { z } from 'zod';
@@ -41,14 +42,8 @@ export class OpenRouterClient {
       }),
     ).pipe(
       map((response) => {
-        if (!('choices' in response)) {
-          throw new Error('Expected a non-streaming OpenRouter response');
-        }
-        const content = response.choices[0]?.message.content;
-        if (typeof content !== 'string' || !content) {
-          throw new Error('OpenRouter returned no verdict');
-        }
-        return schema.parse(JSON.parse(content));
+        const content = (response as ChatResult).choices[0].message.content;
+        return schema.parse(JSON.parse(content as string));
       }),
       tap(() => this.log.debug(`${model} in ${Date.now() - started}ms`)),
     );

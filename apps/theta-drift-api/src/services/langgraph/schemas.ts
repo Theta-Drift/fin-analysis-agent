@@ -1,12 +1,6 @@
 import { Logger } from '@nestjs/common';
 import { z } from 'zod';
 
-/**
- * The shapes the model is asked to fill in. Every `describe()` here is prompt
- * text — it ships to the model as part of the structured-output schema, so the
- * scoring scale is specified once, in the field it constrains.
- */
-
 const log = new Logger('RatingSchema');
 
 export const SCORE_MIN = -100;
