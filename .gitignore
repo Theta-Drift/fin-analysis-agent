@@ -44,10 +44,6 @@ Thumbs.db
 .claude/worktrees
 .claude/settings.local.json
 
-.angular
-
-vitest.config.*.timestamp*
-
 # secrets
 .env
 !.env.example

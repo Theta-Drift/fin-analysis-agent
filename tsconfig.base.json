@@ -18,12 +18,6 @@
     "skipDefaultLibCheck": true,
     "strict": true,
     "paths": {
-      "@theta-drift/shared/nav": [
-        "./apps/theta-drift-ui/libs/shared/nav/src/index.ts"
-      ],
-      "@cross-interfaces": [
-        "./apps/shared/interfaces/src/index.ts"
-      ],
       "@theta-drift/theta-drift-api/interfaces": [
         "./apps/theta-drift-api/src/interfaces/src/index.ts"
       ]
