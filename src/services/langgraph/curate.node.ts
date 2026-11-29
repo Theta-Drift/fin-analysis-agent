@@ -8,7 +8,7 @@ import {
   QUOTES_PROVIDER,
   type QuotesProvider,
 } from '../adapters/quotes/quotes.provider';
-import type { Asset, Quote } from '@theta-drift/theta-drift-api/interfaces';
+import type { Asset, Quote } from '@/interfaces';
 import { filterAssetsSchema } from './schemas';
 import { type RatingState } from './state';
 

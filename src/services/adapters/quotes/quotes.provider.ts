@@ -1,5 +1,5 @@
 import type { Observable } from 'rxjs';
-import type { Quote } from '@theta-drift/theta-drift-api/interfaces';
+import type { Quote } from '@/interfaces';
 import type { QuoteDto } from '../clients/quote.client';
 
 export interface QuotesProvider {

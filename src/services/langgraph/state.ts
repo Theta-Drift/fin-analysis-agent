@@ -1,5 +1,5 @@
 import { Annotation } from '@langchain/langgraph';
-import type { Asset, Quote } from '@theta-drift/theta-drift-api/interfaces';
+import type { Asset, Quote } from '@/interfaces';
 import type { AssetRating } from './schemas';
 
 export const RatingStateAnnotation = Annotation.Root({

@@ -15,8 +15,8 @@
     "strict": true,
     "types": ["node", "jest"],
     "paths": {
-      "@theta-drift/theta-drift-api/interfaces": [
-        "./src/interfaces/src/index.ts"
+      "@/interfaces": [
+        "./src/interfaces/index.ts"
       ]
     }
   }

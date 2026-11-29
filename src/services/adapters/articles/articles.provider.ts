@@ -1,5 +1,5 @@
 import type { Observable } from 'rxjs';
-import type { Article } from '@theta-drift/theta-drift-api/interfaces';
+import type { Article } from '@/interfaces';
 import type { ArticleDto } from '../clients/articles.client';
 
 export interface ArticlesProvider {

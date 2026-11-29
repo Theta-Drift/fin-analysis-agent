@@ -1,5 +1,5 @@
 export default {
-  displayName: 'theta-drift-api-e2e',
+  displayName: 'fin-analysis-agent-e2e',
   globalSetup: '<rootDir>/src/support/global-setup.ts',
   globalTeardown: '<rootDir>/src/support/global-teardown.ts',
   setupFiles: ['<rootDir>/src/support/test-setup.ts'],

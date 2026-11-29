@@ -15,7 +15,7 @@ import {
 } from '../adapters/llm/llm.provider';
 import { ArticleService } from '../article.service';
 import { AssetService } from '../asset.service';
-import type { Article, Asset } from '@theta-drift/theta-drift-api/interfaces';
+import type { Article, Asset } from '@/interfaces';
 import { RatingGraph } from './graph';
 import { PROMPT_VERSION } from './rate.node';
 

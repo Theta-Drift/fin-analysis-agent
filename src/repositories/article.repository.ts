@@ -3,7 +3,7 @@ import { Observable, defer, map } from 'rxjs';
 import type {
   Article,
   Quote,
-} from '@theta-drift/theta-drift-api/interfaces';
+} from '@/interfaces';
 import { Prisma, RatingStatus } from '../generated/prisma/client';
 import { PrismaService } from './prisma.service';
 

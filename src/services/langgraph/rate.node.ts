@@ -4,7 +4,7 @@ import {
   LLM_PROVIDER,
   type LlmProvider,
 } from '../adapters/llm/llm.provider';
-import type { Asset, Quote } from '@theta-drift/theta-drift-api/interfaces';
+import type { Asset, Quote } from '@/interfaces';
 import { assetRatingSchema } from './schemas';
 import { type RatingState } from './state';
 

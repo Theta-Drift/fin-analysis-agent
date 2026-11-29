@@ -1,7 +1,7 @@
 import { END, START, StateGraph } from '@langchain/langgraph';
 import { Injectable } from '@nestjs/common';
 import { Observable, defer } from 'rxjs';
-import type { Asset } from '@theta-drift/theta-drift-api/interfaces';
+import type { Asset } from '@/interfaces';
 import { CurateNode } from './curate.node';
 import { RateNode } from './rate.node';
 import { RatingStateAnnotation, type RatingState } from './state';

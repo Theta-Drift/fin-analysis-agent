@@ -10,7 +10,7 @@ async function bootstrap() {
 
   const port = loadedEnv().PORT;
   await app.listen(port);
-  Logger.log(`Theta Drift API listening on http://localhost:${port}`);
+  Logger.log(`Financial Analysis Agent listening on http://localhost:${port}`);
 }
 
 bootstrap();

@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { Observable, defer, forkJoin, map, of } from 'rxjs';
-import type { Quote } from '@theta-drift/theta-drift-api/interfaces';
+import type { Quote } from '@/interfaces';
 import { QuoteClient, type QuoteDto } from '../clients/quote.client';
 import type { QuotesProvider } from './quotes.provider';
 

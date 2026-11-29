@@ -1,7 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import type { AxiosError } from 'axios';
 import { Observable, catchError, delay, map, of, throwError } from 'rxjs';
-import type { Article } from '@theta-drift/theta-drift-api/interfaces';
+import type { Article } from '@/interfaces';
 import { ArticlesClient, type ArticleDto } from '../clients/articles.client';
 import type { ArticlesProvider } from './articles.provider';
 

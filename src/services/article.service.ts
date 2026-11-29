@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import type { Quote } from '@theta-drift/theta-drift-api/interfaces';
+import type { Quote } from '@/interfaces';
 import { ArticleRepository } from '../repositories/article.repository';
 import type { AssetRating } from './langgraph/schemas';
 

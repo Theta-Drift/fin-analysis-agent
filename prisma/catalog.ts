@@ -1,5 +1,5 @@
 
-import type { Asset } from '@theta-drift/theta-drift-api/interfaces';
+import type { Asset } from '@/interfaces';
 
 export const CATALOG: Omit<Asset, 'id' | 'inUniverse'>[] = [
   { symbol: "ALU", name: "Aluminium", assetClass: "COMMODITY", aliases: ["aluminum","aluminium","LME aluminum","bauxite"] },
