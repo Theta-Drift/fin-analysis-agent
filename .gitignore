@@ -38,18 +38,12 @@ testem.log
 .DS_Store
 Thumbs.db
 
-.nx/cache
-.nx/workspace-data
-.nx/migrate-runs
-.claude/worktrees
-.claude/settings.local.json
-
 # secrets
 .env
 !.env.example
 
 # generated Prisma client
-apps/theta-drift-api/src/generated
+src/generated
 
 .vscode
 .cursorignore

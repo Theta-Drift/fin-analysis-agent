@@ -10,7 +10,7 @@ import { SchedulerModule } from './services/scheduler/scheduler.module';
     ConfigModule.forRoot({
       isGlobal: true,
       cache: true,
-      envFilePath: ['apps/theta-drift-api/.env', '.env'],
+      envFilePath: ['.env'],
       validate: validateEnv,
     }),
     EnvModule,
