@@ -1,23 +1,19 @@
 import { Module } from '@nestjs/common';
 import { AdaptersModule } from '../adapters/adapters.module';
-import { RepositoriesModule } from '../../repositories/repositories.module';
-import { ArticleService } from '../article.service';
-import { AssetService } from '../asset.service';
-import { CurateNode } from './curate.node';
+import { ToolsModule } from '../tools/tools.module';
+import { CurateNode } from './nodes/curate/curate.node';
 import { RatingGraph } from './graph';
 import { RatingOrchestrator } from './orchestrator';
-import { RateNode } from './rate.node';
+import { RateNode } from './nodes/rate/rate.node';
 
 @Module({
-  imports: [AdaptersModule, RepositoriesModule],
+  imports: [AdaptersModule, ToolsModule],
   providers: [
-    ArticleService,
-    AssetService,
     CurateNode,
     RateNode,
     RatingGraph,
     RatingOrchestrator,
   ],
-  exports: [RatingOrchestrator],
+  exports: [RatingGraph, RatingOrchestrator],
 })
 export class RatingModule {}

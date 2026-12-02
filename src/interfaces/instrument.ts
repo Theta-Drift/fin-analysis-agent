@@ -1,8 +1,11 @@
-export interface Asset {
-  id: string;
-  symbol: string;
-  name: string;
-  assetClass: string;
-  aliases: string[];
-  inUniverse: boolean;
+export type AssetClass = 'EQUITY' | 'ETF';
+
+export interface Instrument {
+  assetClass: AssetClass;
+  identifier: string;
+  isin: string | null;
+  ticker: string | null;
+  name: string | null;
+  sector: string | null;
+  wkn: string | null;
 }

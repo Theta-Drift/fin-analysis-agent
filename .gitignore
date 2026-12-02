@@ -42,9 +42,6 @@ Thumbs.db
 .env
 !.env.example
 
-# generated Prisma client
-src/generated
-
 .vscode
 .cursorignore
 .pnpm-store/

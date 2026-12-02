@@ -1,16 +1,16 @@
 import { Annotation } from '@langchain/langgraph';
-import type { Asset, Quote } from '@/interfaces';
-import type { AssetRating } from './schemas';
+import type { Instrument, Ratio } from '@/interfaces';
+import type { AssetRating } from './nodes/rate/template';
 
 export const RatingStateAnnotation = Annotation.Root({
   articleId: Annotation<string>,
   title: Annotation<string>,
   body: Annotation<string>,
-  candidates: Annotation<Asset[]>,
-  universe: Annotation<Asset[]>,
+  candidates: Annotation<Instrument[]>,
+  universe: Annotation<Instrument[]>,
   isRelevant: Annotation<boolean>,
   ratings: Annotation<AssetRating[]>,
-  quotes: Annotation<Map<string, Quote>>,
+  ratios: Annotation<Map<string, Ratio>>,
   ratedAt: Annotation<Date>,
 });
 

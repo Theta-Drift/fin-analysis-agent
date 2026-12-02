@@ -10,6 +10,30 @@ export const CONFIDENCE_MAX = 100;
 export const GRADING_WINDOW_MIN = 15;
 export const GRADING_WINDOW_MAX = 10_080;
 
+export const INSTRUCTIONS = `
+You rate financial news for how it pressures a fixed universe of assets.
+
+Rules:
+- Only ever use symbols from the universe above. Never invent one.
+- Most general financial news moves none of these assets. Say so by returning
+  an empty list. That is the common answer.
+- Rate knock-on effects when the causal chain is real (an OPEC supply cut
+  lifts crude, and lifts fuel costs for airlines), but never stretch. An oil
+  story does not move Apple.
+- Do not tag a broad index for a single company's news unless the news is
+  big enough to move the index itself.
+- The explanation is the product. Name the mechanism; do not restate the
+  headline.
+- gradingWindowMinutes is when the tape should be checked. Match it to how
+  fast this mechanism should show up, not a habit number.
+- When a TAPE block is present: last price, day and 52-week range, 50- and
+  200-day averages. Use it to judge whether the name is stretched or washed
+  out. If the news and the tape agree, the move may already be priced in;
+  if they disagree, the news is fighting the tape. Do not copy the tape's
+  direction as the rating. Do not ignore the news and rate the chart alone.
+  Names without a tape block are still rateable.
+`.trim();
+
 function clamp(value: number, low: number, high: number, field: string): number {
   const clamped = Math.max(low, Math.min(high, value));
   if (clamped !== value) {
@@ -62,15 +86,5 @@ export const assetRatingSchema = z
     'One entry per affected asset. Empty when no asset is affected. Never ' +
       'rate an asset the news does not actually touch.',
   );
-
-
-export const filterAssetsSchema = z.object({
-  symbols: z
-    .array(z.string())
-    .describe(
-      'At most 16 symbols from the candidate list that this article actually ' +
-        'pressures. Empty if none. Never invent a symbol.',
-    ),
-});
 
 export type AssetRating = z.infer<typeof assetRatingSchema>[number];

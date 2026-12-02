@@ -4,7 +4,7 @@ import { Observable, defer } from 'rxjs';
 import type { z } from 'zod';
 import { OpenRouterClient } from '../clients/open-router.client';
 import { ENV, type Env } from '../../../config/configuration';
-import type { LlmProvider, LlmRole } from './llm.provider';
+import type { LlmProvider } from './llm.provider';
 
 @Injectable()
 export class OpenRouterProviderAdapter implements LlmProvider {
@@ -22,7 +22,6 @@ export class OpenRouterProviderAdapter implements LlmProvider {
   }
 
   getVerdict<S extends z.ZodType>(
-    _role: LlmRole,
     schema: S,
     systemInstruction: string,
     input: string,

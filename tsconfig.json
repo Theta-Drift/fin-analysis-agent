@@ -16,7 +16,7 @@
     "types": ["node", "jest"],
     "paths": {
       "@/interfaces": [
-        "./src/interfaces/index.ts"
+        "./src/interfaces/index"
       ]
     }
   }

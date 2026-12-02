@@ -3,14 +3,15 @@ import { Observable, firstValueFrom, map, of, switchMap } from 'rxjs';
 import {
   LLM_PROVIDER,
   type LlmProvider,
-} from '../adapters/llm/llm.provider';
-import {
-  QUOTES_PROVIDER,
-  type QuotesProvider,
-} from '../adapters/quotes/quotes.provider';
-import type { Asset, Quote } from '@/interfaces';
-import { filterAssetsSchema } from './schemas';
-import { type RatingState } from './state';
+} from '../../../adapters/llm/llm.provider';
+import { EulerpoolMcpClient } from '../../../tools/eulerpool-mcp.client';
+import type { Instrument, Ratio } from '@/interfaces';
+import { z } from 'zod';
+import { type RatingState } from '../../state';
+
+const filterAssetsSchema = z.object({
+  symbols: z.array(z.string()),
+});
 
 const CANDIDATE_LIMIT = 16;
 
@@ -27,8 +28,8 @@ Rules:
 `.trim();
 
 export interface Curated {
-  universe: Asset[];
-  quotes: Map<string, Quote>;
+  universe: Instrument[];
+  ratios: Map<string, Ratio>;
 }
 
 @Injectable()
@@ -37,44 +38,49 @@ export class CurateNode {
 
   constructor(
     @Inject(LLM_PROVIDER) private readonly llmProvider: LlmProvider,
-    @Inject(QUOTES_PROVIDER) private readonly quotesProvider: QuotesProvider,
+    private readonly mcpClient: EulerpoolMcpClient,
   ) {}
 
   curate(
     title: string,
     body: string,
-    candidates: Asset[],
+    candidates: Instrument[],
   ): Observable<Curated> {
     const known = new Map(
-      candidates.map((asset) => [asset.symbol.toUpperCase(), asset]),
+      candidates.map((instrument) => [
+        this.symbolFor(instrument).toUpperCase(),
+        instrument,
+      ]),
     );
     const lines = candidates
-      .map((asset) => `${asset.symbol} ${asset.name}`)
+      .map((instrument) =>
+        `${this.symbolFor(instrument)} ${instrument.name ?? ''}`.trim(),
+      )
       .join('\n');
 
     return this.llmProvider
       .getVerdict(
-        'curate',
         filterAssetsSchema,
         `CANDIDATES:\n${lines}\n\n${INSTRUCTIONS}`,
         this.articlePrompt(title, body),
       )
       .pipe(
         map((verdict) => {
-          const picked: Asset[] = [];
+          const picked: Instrument[] = [];
           const seen = new Set<string>();
           const dropped: string[] = [];
           for (const symbol of verdict.symbols) {
-            const asset = known.get(symbol.trim().toUpperCase());
-            if (asset === undefined) {
+            const instrument = known.get(symbol.trim().toUpperCase());
+            if (instrument === undefined) {
               dropped.push(symbol);
               continue;
             }
-            if (seen.has(asset.symbol)) {
+            const key = this.symbolFor(instrument);
+            if (seen.has(key)) {
               continue;
             }
-            seen.add(asset.symbol);
-            picked.push(asset);
+            seen.add(key);
+            picked.push(instrument);
             if (picked.length >= CANDIDATE_LIMIT) {
               break;
             }
@@ -87,10 +93,12 @@ export class CurateNode {
         }),
         switchMap((picked) =>
           picked.length === 0
-            ? of({ universe: picked, quotes: new Map<string, Quote>() })
-            : this.quotesProvider
-                .getQuotesBySymbol(picked.map((asset) => asset.symbol))
-                .pipe(map((quotes) => ({ universe: picked, quotes }))),
+            ? of({ universe: picked, ratios: new Map<string, Ratio>() })
+            : this.mcpClient
+                .getRatiosBySymbol(
+                  picked.map((instrument) => this.symbolFor(instrument)),
+                )
+                .pipe(map((ratios) => ({ universe: picked, ratios }))),
         ),
       );
   }
@@ -99,8 +107,12 @@ export class CurateNode {
     return `HEADLINE: ${title}\n\nBODY: ${body.trim() || '(none provided)'}`;
   }
 
+  private symbolFor(instrument: Instrument): string {
+    return instrument.ticker ?? instrument.identifier;
+  }
+
   async run(state: RatingState): Promise<Partial<RatingState>> {
-    const { universe, quotes } = await firstValueFrom(
+    const { universe, ratios } = await firstValueFrom(
       this.curate(state.title, state.body ?? '', state.candidates ?? []),
     );
 
@@ -108,13 +120,13 @@ export class CurateNode {
       this.log.log(
         `No candidates for ${state.articleId} — skipping rating model`,
       );
-      return { universe: [], quotes, isRelevant: false, ratings: [] };
+      return { universe: [], ratios, isRelevant: false, ratings: [] };
     }
 
     this.log.log(
       `Rating universe for ${state.articleId} (${universe.length}): ` +
-        universe.map((asset) => asset.symbol).join(', '),
+        universe.map((instrument) => this.symbolFor(instrument)).join(', '),
     );
-    return { universe, quotes };
+    return { universe, ratios };
   }
 }

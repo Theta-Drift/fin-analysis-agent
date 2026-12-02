@@ -1,29 +1,16 @@
-import { HttpModule } from '@nestjs/axios';
 import { Module } from '@nestjs/common';
-import { ArticlesClient } from './clients/articles.client';
-import { OpenRouterClient } from './clients/open-router.client';
-import { QuoteClient } from './clients/quote.client';
-import { ArticlesProviderAdapter } from './articles/articles.adapter';
-import { ARTICLES_PROVIDER } from './articles/articles.provider';
-import { OpenRouterProviderAdapter } from './llm/open-router.adapter';
+import { GoogleClient } from './clients/google.client';
+import { GoogleProviderAdapter } from './llm/google.adapter';
 import { LLM_PROVIDER } from './llm/llm.provider';
-import { QuotesProviderAdapter } from './quotes/quotes.adapter';
-import { QUOTES_PROVIDER } from './quotes/quotes.provider';
-
+import { OpenAICompatibleProviderAdapter } from './llm/openai-compatible.adapter';
 
 @Module({
-  imports: [HttpModule],
   providers: [
-    ArticlesClient,
-    QuoteClient,
-    OpenRouterClient,
-    ArticlesProviderAdapter,
-    { provide: ARTICLES_PROVIDER, useExisting: ArticlesProviderAdapter },
-    QuotesProviderAdapter,
-    { provide: QUOTES_PROVIDER, useExisting: QuotesProviderAdapter },
-    OpenRouterProviderAdapter,
-    { provide: LLM_PROVIDER, useExisting: OpenRouterProviderAdapter },
+    GoogleClient,
+    GoogleProviderAdapter,
+    OpenAICompatibleProviderAdapter,
+    { provide: LLM_PROVIDER, useExisting: OpenAICompatibleProviderAdapter },
   ],
-  exports: [ARTICLES_PROVIDER, QUOTES_PROVIDER, LLM_PROVIDER],
+  exports: [LLM_PROVIDER],
 })
 export class AdaptersModule {}
