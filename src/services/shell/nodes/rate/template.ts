@@ -1,5 +1,6 @@
 import { Logger } from '@nestjs/common';
 import { z } from 'zod';
+import { FINBERT_INSTRUCTIONS } from '../../shared/instructions';
 
 const log = new Logger('RatingSchema');
 
@@ -32,6 +33,11 @@ Rules:
   if they disagree, the news is fighting the tape. Do not copy the tape's
   direction as the rating. Do not ignore the news and rate the chart alone.
   Names without a tape block are still rateable.
+${FINBERT_INSTRUCTIONS}
+- score MUST be a whole integer from -100 to +100 (e.g. -35, 0, 42). Never
+  use a -1.0 to +1.0 decimal scale (do not output values like -0.3 or 0.75).
+- confidence MUST be a whole integer from 0 to 100 (e.g. 75, not 0.75).
+- gradingWindowMinutes MUST be a whole integer from 15 to 10080.
 `.trim();
 
 function clamp(value: number, low: number, high: number, field: string): number {
@@ -50,19 +56,21 @@ export const assetRatingSchema = z
       symbol: z.string().describe('Must be exactly one of the universe symbols.'),
       score: z
         .number()
+        .int('score must be a whole integer on the -100 to +100 scale, not a decimal')
         .transform((value) => clamp(value, SCORE_MIN, SCORE_MAX, 'score'))
         .describe(
-          'Directional pressure this news exerts on a -100 to +100 scale. 0 is ' +
-            'genuinely neutral. ±1–20 barely detectable, ±21–40 modest, ±41–70 ' +
-            'material, ±71–90 large, ±91–100 extreme / thesis-changing. Use the ' +
-            'full range; do not cluster on round tens.',
+          'Whole integer directional pressure on a -100 to +100 scale (not ' +
+            '-1 to +1). 0 is genuinely neutral. ±1–20 barely detectable, ±21–40 ' +
+            'modest, ±41–70 material, ±71–90 large, ±91–100 extreme / ' +
+            'thesis-changing. Use the full range; do not cluster on round tens.',
         ),
       confidence: z
         .number()
+        .int('confidence must be a whole integer on the 0 to 100 scale, not a decimal')
         .transform((value) =>
           clamp(value, CONFIDENCE_MIN, CONFIDENCE_MAX, 'confidence'),
         )
-        .describe('0-100. How sure you are of the direction.'),
+        .describe('Whole integer 0–100 (not 0–1). How sure you are of the direction.'),
       explanation: z
         .string()
         .describe(
@@ -71,6 +79,7 @@ export const assetRatingSchema = z
         ),
       gradingWindowMinutes: z
         .number()
+        .int('gradingWindowMinutes must be a whole integer')
         .transform((value) =>
           clamp(value, GRADING_WINDOW_MIN, GRADING_WINDOW_MAX, 'gradingWindowMinutes'),
         )

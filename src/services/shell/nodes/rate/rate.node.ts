@@ -6,6 +6,7 @@ import {
 } from '../../../adapters/llm/llm.provider';
 import type { Instrument, Ratio } from '@/interfaces';
 import { type RatingState } from '../../state';
+import type { SentimentResult } from '../finbert/finbert.node';
 import { INSTRUCTIONS, assetRatingSchema } from './template';
 
 export const PROMPT_VERSION = 'graph-v3';
@@ -24,13 +25,14 @@ export class RateNode {
     body: string,
     universe: Instrument[],
     ratios: Map<string, Ratio>,
+    sentiment?: SentimentResult,
   ): Observable<Partial<RatingState>> {
     const ratedAt = new Date();
     return this.llmProvider
       .getVerdict(
         assetRatingSchema,
         this.systemInstruction(universe, ratios),
-        this.articlePrompt(title, body),
+        this.articlePrompt(title, body, sentiment),
       )
       .pipe(
         map((verdict) => {
@@ -64,12 +66,22 @@ export class RateNode {
         state.body ?? '',
         state.universe ?? [],
         state.ratios ?? new Map(),
+        state.sentiment,
       ),
     );
   }
 
-  private articlePrompt(title: string, body: string): string {
-    return `HEADLINE: ${title}\n\nBODY: ${body.trim() || '(none provided)'}`;
+  private articlePrompt(
+    title: string,
+    body: string,
+    sentiment?: SentimentResult,
+  ): string {
+    const sentimentLine = sentiment
+      ? `\n\nFINBERT SENTIMENT: ${sentiment.label} (${(sentiment.score * 100).toFixed(1)}%) — ${sentiment.scores
+          .map((s) => `${s.label}: ${(s.score * 100).toFixed(1)}%`)
+          .join(', ')}`
+      : '';
+    return `HEADLINE: ${title}\n\nBODY: ${body.trim() || '(none provided)'}${sentimentLine}`;
   }
 
   private systemInstruction(

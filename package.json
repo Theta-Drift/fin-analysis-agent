@@ -34,6 +34,7 @@
     "typescript-eslint": "^8.58.0"
   },
   "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
     "@langchain/core": "^1.2.9",
     "@langchain/google-genai": "^2.3.0",
     "@langchain/langgraph": "^1.4.12",

@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 const envSchema = z.object({
-  EULERPOOL_MCP_URL: z.string().default('http://127.0.0.1:5001/mcp'),
+  EULERPOOL_MCP_URL: z.string().default('http://127.0.0.1:5002/mcp'),
 
   LLM_API_KEY: z.string().default(''),
   LLM_MODEL: z.string().min(1),
