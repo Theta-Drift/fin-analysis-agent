@@ -47,3 +47,6 @@ Thumbs.db
 .pnpm-store/
 
 /notes
+.venv
+__pycache__
+*.egg-info

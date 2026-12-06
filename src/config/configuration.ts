@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 const envSchema = z.object({
-  EULERPOOL_MCP_URL: z.string().default('http://127.0.0.1:5002/mcp'),
+  DATA_SOURCE_BASE_URL: z.string().default(''),
 
   LLM_API_KEY: z.string().default(''),
   LLM_MODEL: z.string().min(1),
@@ -9,7 +9,7 @@ const envSchema = z.object({
   OPENAI_COMPATIBLE_BASE_URL: z.string().min(1),
 
   OPEN_ROUTER_API_KEY: z.string().default(''),
-  OPEN_ROUTER_LLM_TEXT: z.string().min(1).default('mistralai/mistral-nemo'),
+  OPEN_ROUTER_LLM_TEXT: z.string().min(1).default(''),
 
   PORT: z.coerce.number().int().default(3000),
 });

@@ -2,7 +2,7 @@ import { ChatGoogleGenerativeAI } from '@langchain/google-genai';
 import { Inject, Injectable } from '@nestjs/common';
 import { Observable, defer } from 'rxjs';
 import type { z } from 'zod';
-import { GoogleClient } from '../clients/google.client';
+import { GoogleClient } from '../clients/llm/google.client';
 import { ENV, type Env } from '../../../config/configuration';
 import type { LlmProvider } from './llm.provider';
 

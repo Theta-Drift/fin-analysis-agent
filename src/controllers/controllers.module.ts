@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { RatingModule } from '../services/shell/rating.module';
+import { RatingModule } from '../shell/rating.module';
 import { HealthController } from './health.controller';
 import { RateController } from './rate.controller';
 

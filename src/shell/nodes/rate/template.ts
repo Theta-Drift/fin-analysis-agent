@@ -1,8 +1,5 @@
-import { Logger } from '@nestjs/common';
 import { z } from 'zod';
-import { FINBERT_INSTRUCTIONS } from '../../shared/instructions';
-
-const log = new Logger('RatingSchema');
+import { clamp } from '../../shared/helpers';
 
 export const SCORE_MIN = -100;
 export const SCORE_MAX = 100;
@@ -10,6 +7,12 @@ export const CONFIDENCE_MIN = 0;
 export const CONFIDENCE_MAX = 100;
 export const GRADING_WINDOW_MIN = 15;
 export const GRADING_WINDOW_MAX = 10_080;
+
+export const FINBERT_INSTRUCTIONS = `
+- When a FINBERT SENTIMENT line is present, treat it as a weak article-level
+  tone prior, not a substitute for asset-specific causal reasoning (positive
+  news for one company or commodity can still be negative for another). Never
+  mention FinBERT or its scores in the explanation.`.trim();
 
 export const INSTRUCTIONS = `
 You rate financial news for how it pressures a fixed universe of assets.
@@ -38,17 +41,7 @@ ${FINBERT_INSTRUCTIONS}
   use a -1.0 to +1.0 decimal scale (do not output values like -0.3 or 0.75).
 - confidence MUST be a whole integer from 0 to 100 (e.g. 75, not 0.75).
 - gradingWindowMinutes MUST be a whole integer from 15 to 10080.
-`.trim();
-
-function clamp(value: number, low: number, high: number, field: string): number {
-  const clamped = Math.max(low, Math.min(high, value));
-  if (clamped !== value) {
-    log.warn(
-      `Clamped ${field} ${value} -> ${clamped}: model returned a value outside ${low}..${high}`,
-    );
-  }
-  return clamped;
-}
+`;
 
 export const assetRatingSchema = z
   .array(

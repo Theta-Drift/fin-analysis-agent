@@ -2,7 +2,7 @@ import { OpenRouter } from '@openrouter/sdk';
 import { Inject, Injectable } from '@nestjs/common';
 import { Observable, defer } from 'rxjs';
 import type { z } from 'zod';
-import { OpenRouterClient } from '../clients/open-router.client';
+import { OpenRouterClient } from '../clients/llm/open-router.client';
 import { ENV, type Env } from '../../../config/configuration';
 import type { LlmProvider } from './llm.provider';
 

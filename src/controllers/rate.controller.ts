@@ -1,6 +1,6 @@
 import { Body, Controller, Post } from '@nestjs/common';
 import type { Article, Instrument } from '@/interfaces';
-import { RatingOrchestrator } from '../services/shell/orchestrator';
+import { RatingOrchestrator } from '../shell/orchestrator';
 
 export interface RateRequest {
   article: Pick<Article, 'id' | 'title' | 'body'>;
