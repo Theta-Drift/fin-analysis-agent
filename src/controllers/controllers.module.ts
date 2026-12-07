@@ -1,10 +1,9 @@
 import { Module } from '@nestjs/common';
 import { RatingModule } from '../shell/rating.module';
-import { HealthController } from './health.controller';
-import { RateController } from './rate.controller';
+import { AgentController } from './agent.controller';
 
 @Module({
   imports: [RatingModule],
-  controllers: [HealthController, RateController],
+  controllers: [AgentController],
 })
 export class ControllersModule {}

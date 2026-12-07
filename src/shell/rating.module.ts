@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { AdaptersModule } from '../services/adapters/adapters.module';
+import { ClientsModule } from '../clients/clients.module';
 import { ToolsModule } from '../tools/tools.module';
 import { FinbertNode } from './nodes/finbert/finbert.node';
 import { ForecastNode } from './nodes/forecast/forecast.node';
@@ -8,7 +8,7 @@ import { RatingOrchestrator } from './orchestrator';
 import { RateNode } from './nodes/rate/rate.node';
 
 @Module({
-  imports: [AdaptersModule, ToolsModule],
+  imports: [ClientsModule, ToolsModule],
   providers: [
     FinbertNode,
     ForecastNode,

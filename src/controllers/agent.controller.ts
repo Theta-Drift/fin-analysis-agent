@@ -1,23 +1,28 @@
-import { Body, Controller, Post } from '@nestjs/common';
+import { Body, Controller, Get, Post } from '@nestjs/common';
 import type { Article, Instrument } from '@/interfaces';
 import { RatingOrchestrator } from '../shell/orchestrator';
 
 export interface RateRequest {
-  article: Pick<Article, 'id' | 'title' | 'body'>;
+  article: Article;
   instruments: Instrument[];
 }
 
-@Controller('api/v1/rate')
-export class RateController {
+@Controller()
+export class AgentController {
   constructor(private readonly ratingOrchestrator: RatingOrchestrator) {}
 
-  @Post()
+  @Get('health')
+  health() {
+    return { message: 'available' };
+  }
+
+  @Post('api/v1/rate')
   rate(@Body() body: RateRequest) {
     return this.ratingOrchestrator.rate({
       articleId: body.article.id,
       title: body.article.title,
       body: body.article.body ?? '',
-      universe: body.instruments,
+      instruments: body.instruments,
     });
   }
 }

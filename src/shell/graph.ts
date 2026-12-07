@@ -10,7 +10,7 @@ export interface GraphInput {
   articleId: string;
   title: string;
   body: string;
-  universe: Instrument[];
+  instruments: Instrument[];
 }
 
 @Injectable()

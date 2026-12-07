@@ -1,7 +1,7 @@
 import { HttpService } from '@nestjs/axios';
 import { Inject, Injectable } from '@nestjs/common';
 import { Observable, map } from 'rxjs';
-import { ENV, type Env } from '../../../../config/configuration';
+import { ENV, type Env } from '../../config/configuration';
 
 @Injectable()
 export class DataSourceClient {

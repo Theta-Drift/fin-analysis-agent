@@ -15,10 +15,10 @@ export const FINBERT_INSTRUCTIONS = `
   mention FinBERT or its scores in the explanation.`.trim();
 
 export const INSTRUCTIONS = `
-You rate financial news for how it pressures a fixed universe of assets.
+You rate financial news for how it pressures a fixed list of instruments.
 
 Rules:
-- Only ever use symbols from the universe above. Never invent one.
+- Only ever use symbols from the instruments above. Never invent one.
 - Most general financial news moves none of these assets. Say so by returning
   an empty list. That is the common answer.
 - Rate knock-on effects when the causal chain is real (an OPEC supply cut
@@ -46,7 +46,7 @@ ${FINBERT_INSTRUCTIONS}
 export const assetRatingSchema = z
   .array(
     z.object({
-      symbol: z.string().describe('Must be exactly one of the universe symbols.'),
+      symbol: z.string().describe('Must be exactly one of the instrument symbols.'),
       score: z
         .number()
         .int('score must be a whole integer on the -100 to +100 scale, not a decimal')

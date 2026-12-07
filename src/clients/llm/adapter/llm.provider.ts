@@ -2,7 +2,7 @@ import type { Observable } from 'rxjs';
 import type { z } from 'zod';
 
 export interface LlmProvider {
-  modelFor(): string;
+  modelFor?(): string;
 
   getVerdict<S extends z.ZodType>(
     schema: S,

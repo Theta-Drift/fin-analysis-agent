@@ -1,103 +1,52 @@
-import { Inject, Injectable, Logger } from '@nestjs/common';
-import { Observable, firstValueFrom, map } from 'rxjs';
-import {
-  LLM_PROVIDER,
-  type LlmProvider,
-} from '../../../services/adapters/llm/llm.provider';
-import type { Instrument, Ratio } from '@/interfaces';
+import { Injectable } from '@nestjs/common';
+import { firstValueFrom } from 'rxjs';
+import type { Ratio } from '@/interfaces';
+import { LlmProviderAdapter } from '../../../clients/llm/adapter/llm-provider.adapter';
 import { type RatingState } from '../../state';
 import { INSTRUCTIONS, assetRatingSchema } from './template';
 
-export const PROMPT_VERSION = 'graph-v3';
-
 @Injectable()
 export class RateNode {
-  private readonly log = new Logger(RateNode.name);
-
-  constructor(
-    @Inject(LLM_PROVIDER) private readonly llmProvider: LlmProvider,
-  ) {}
-
-  rate(
-    articleId: string,
-    title: string,
-    body: string,
-    universe: Instrument[],
-    ratios: Map<string, Ratio>,
-    sentiment?: Record<string, number>,
-  ): Observable<Partial<RatingState>> {
-    const ratedAt = new Date();
-    return this.llmProvider
-      .getVerdict(
-        assetRatingSchema,
-        this.systemInstruction(universe, ratios),
-        this.articlePrompt(title, body, sentiment),
-      )
-      .pipe(
-        map((verdict) => {
-          const known = new Set(
-            universe.map((instrument) => this.symbolFor(instrument)),
-          );
-          const kept = [];
-          const dropped = [];
-          for (const rating of verdict) {
-            if (known.has(rating.symbol)) {
-              kept.push(rating);
-            } else {
-              dropped.push(rating);
-            }
-          }
-
-          return {
-            isRelevant: kept.length > 0,
-            ratings: kept,
-            ratedAt,
-          };
-        }),
-      );
-  }
+  constructor(private readonly llmAdapter: LlmProviderAdapter) {}
 
   async run(state: RatingState): Promise<Partial<RatingState>> {
-    return firstValueFrom(
-      this.rate(
-        state.articleId,
-        state.title,
-        state.body ?? '',
-        state.universe ?? [],
-        state.ratios ?? new Map(),
-        state.sentiment,
+    const ratings = await firstValueFrom(
+      this.llmAdapter.getVerdict(
+        assetRatingSchema,
+        this.systemInstruction(state),
+        this.articlePrompt(state),
       ),
     );
+
+    return {
+      ratings,
+      ratedAt: new Date(),
+    };
   }
 
-  private articlePrompt(
-    title: string,
-    body: string,
-    sentiment?: Record<string, number>,
-  ): string {
-    const sentimentLine = sentiment
-      ? `\n\nFINBERT SENTIMENT: ${Object.entries(sentiment)
+  private articlePrompt(state: RatingState): string {
+    const sentiment = state.sentiment
+      ? `\n\nFINBERT SENTIMENT: ${Object.entries(state.sentiment)
           .map(([label, score]) => `${label}: ${(score * 100).toFixed(1)}%`)
           .join(', ')}`
       : '';
-    return `HEADLINE: ${title}\n\nBODY: ${body.trim() || '(none provided)'}${sentimentLine}`;
+
+    return `HEADLINE: ${state.title}\n\nBODY: ${state.body ?? ''}${sentiment}`;
   }
 
-  private systemInstruction(
-    universe: Instrument[],
-    ratios: Map<string, Ratio>,
-  ): string {
-    const lines = universe.map((instrument) => {
-      const symbol = this.symbolFor(instrument);
-      return instrument.name ? `- ${symbol}: ${instrument.name}` : `- ${symbol}`;
-    });
+  private systemInstruction(state: RatingState): string {
+    const instruments = (state.instruments ?? [])
+      .map((i) => `- ${i.identifier}: ${i.name}`)
+      .join('\n');
+
     const tapes: string[] = [];
-    for (const [symbol, ratio] of ratios) {
+    for (const [symbol, ratio] of state.ratios ?? new Map<string, Ratio>()) {
       tapes.push(this.tapeBlock(symbol, ratio));
     }
-    const tape =
-      tapes.length > 0 ? `\n\nTAPE:\n${tapes.join('\n\n')}` : '';
-    return `UNIVERSE:\n${lines.join('\n')}\n\n${INSTRUCTIONS}${tape}`;
+    
+    const tape = tapes.length > 0 ? `\n\nTAPE:\n${tapes.join('\n\n')}` : '';
+
+    return `INSTRUMENTS:\n${instruments}\n\n${INSTRUCTIONS}${tape}`;
   }
 
   private tapeBlock(symbol: string, ratio: Ratio): string {
@@ -113,9 +62,5 @@ export class RateNode {
       .replace(/([a-z])([A-Z])/g, '$1 $2')
       .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
       .replace(/^./, (char) => char.toUpperCase());
-  }
-
-  private symbolFor(instrument: Instrument): string {
-    return instrument.ticker ?? instrument.identifier;
   }
 }
