@@ -11,7 +11,7 @@ export class OpenRouterClient implements LlmProvider {
   private readonly client: OpenRouter;
 
   constructor(@Inject(ENV) private readonly env: Env) {
-    this.client = new OpenRouter({ apiKey: this.env.OPEN_ROUTER_API_KEY });
+    this.client = new OpenRouter({ apiKey: this.env.LLM_PROVIDER_API_KEY });
   }
 
   getVerdict<S extends z.ZodType>(
@@ -22,7 +22,7 @@ export class OpenRouterClient implements LlmProvider {
     return from(
       this.client.chat.send({
         chatRequest: {
-          model: this.env.OPEN_ROUTER_LLM_TEXT,
+          model: this.env.LLM_PROVIDER_MODEL,
           messages: [
             { role: 'system', content: systemInstruction },
             { role: 'user', content: input },

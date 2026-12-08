@@ -5,14 +5,18 @@ import { ENV, type Env } from '../../config/configuration';
 
 @Injectable()
 export class DataSourceClient {
+  private readonly baseUrl: string;
+
   constructor(
     private readonly http: HttpService,
-    @Inject(ENV) private readonly env: Env,
-  ) {}
+    @Inject(ENV) env: Env,
+  ) {
+    this.baseUrl = env.DATA_SOURCE_BASE_URL;
+  }
 
   get<T>(path: string, params?: Record<string, unknown>): Observable<T> {
     return this.http
-      .get<T>(`${this.env.DATA_SOURCE_BASE_URL}${path}`, { params })
+      .get<T>(`${this.baseUrl}${path}`, { params })
       .pipe(map((res) => res.data));
   }
 }

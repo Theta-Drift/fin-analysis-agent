@@ -11,8 +11,8 @@ export class GoogleClient implements LlmProvider {
 
   constructor(@Inject(ENV) private readonly env: Env) {
     this.model = new ChatGoogleGenerativeAI({
-      model: this.env.LLM_MODEL,
-      apiKey: this.env.LLM_API_KEY,
+      model: this.env.LLM_PROVIDER_MODEL,
+      apiKey: this.env.LLM_PROVIDER_API_KEY,
     });
   }
 

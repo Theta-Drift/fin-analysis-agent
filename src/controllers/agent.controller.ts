@@ -1,10 +1,11 @@
 import { Body, Controller, Get, Post } from '@nestjs/common';
-import type { Article, Instrument } from '@/interfaces';
+import type { Article, Instrument, InstrumentReport } from '@/interfaces';
 import { RatingOrchestrator } from '../shell/orchestrator';
 
 export interface RateRequest {
   article: Article;
   instruments: Instrument[];
+  report?: Record<string, InstrumentReport>;
 }
 
 @Controller()
@@ -23,6 +24,7 @@ export class AgentController {
       title: body.article.title,
       body: body.article.body ?? '',
       instruments: body.instruments,
+      report: body.report ?? {},
     });
   }
 }

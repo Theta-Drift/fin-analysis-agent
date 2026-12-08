@@ -14,7 +14,7 @@ def main() -> None:
     ).eval()
 
     id2label = model.config.id2label
-
+  
     for line in sys.stdin:
         req = json.loads(line)
         inputs = tokenizer(

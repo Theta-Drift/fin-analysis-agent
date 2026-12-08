@@ -1,7 +1,7 @@
 import { END, START, StateGraph } from '@langchain/langgraph';
 import { Injectable } from '@nestjs/common';
 import { Observable, defer } from 'rxjs';
-import type { Instrument } from '@/interfaces';
+import type { Instrument, InstrumentReport } from '@/interfaces';
 import { FinbertNode } from './nodes/finbert/finbert.node';
 import { RateNode } from './nodes/rate/rate.node';
 import { RatingStateAnnotation, type RatingState } from './state';
@@ -11,6 +11,7 @@ export interface GraphInput {
   title: string;
   body: string;
   instruments: Instrument[];
+  report: Record<string, InstrumentReport>;
 }
 
 @Injectable()

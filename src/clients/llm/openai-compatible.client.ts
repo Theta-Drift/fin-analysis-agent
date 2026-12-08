@@ -11,8 +11,8 @@ export class OpenAICompatibleClient implements LlmProvider {
 
   constructor(@Inject(ENV) private readonly env: Env) {
     this.client = new OpenAI({
-      apiKey: this.env.LLM_API_KEY || 'local',
-      baseURL: this.env.OPENAI_COMPATIBLE_BASE_URL,
+      apiKey: this.env.LLM_PROVIDER_API_KEY || 'local',
+      baseURL: this.env.LLM_PROVIDER_BASE_URL,
     });
   }
 
@@ -23,7 +23,7 @@ export class OpenAICompatibleClient implements LlmProvider {
   ): Observable<z.infer<S>> {
     return from(
       this.client.chat.completions.create({
-        model: this.env.LLM_MODEL,
+        model: this.env.LLM_PROVIDER_MODEL,
         messages: [
           { role: 'system', content: systemInstruction },
           { role: 'user', content: input },

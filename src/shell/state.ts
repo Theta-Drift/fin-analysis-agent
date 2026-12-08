@@ -1,5 +1,5 @@
 import { Annotation } from '@langchain/langgraph';
-import type { Instrument, Ratio } from '@/interfaces';
+import type { Instrument, InstrumentReport } from '@/interfaces';
 import type { AssetRating } from './nodes/rate/template';
 
 export const RatingStateAnnotation = Annotation.Root({
@@ -7,9 +7,9 @@ export const RatingStateAnnotation = Annotation.Root({
   title: Annotation<string>,
   body: Annotation<string>,
   instruments: Annotation<Instrument[]>,
+  report: Annotation<Record<string, InstrumentReport>>,
   sentiment: Annotation<Record<string, number> | undefined>,
   ratings: Annotation<AssetRating[]>,
-  ratios: Annotation<Map<string, Ratio>>,
   ratedAt: Annotation<Date>,
 });
 

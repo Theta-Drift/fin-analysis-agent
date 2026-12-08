@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { firstValueFrom } from 'rxjs';
-import type { Ratio } from '@/interfaces';
+import type { InstrumentReport } from '@/interfaces';
 import { LlmProviderAdapter } from '../../../clients/llm/adapter/llm-provider.adapter';
 import { type RatingState } from '../../state';
 import { INSTRUCTIONS, assetRatingSchema } from './template';
@@ -36,23 +36,33 @@ export class RateNode {
 
   private systemInstruction(state: RatingState): string {
     const instruments = (state.instruments ?? [])
-      .map((i) => `- ${i.identifier}: ${i.name}`)
+      .filter((i) => i.ticker)
+      .map((i) => `- ${i.ticker}: ${i.name}`)
       .join('\n');
 
-    const tapes: string[] = [];
-    for (const [symbol, ratio] of state.ratios ?? new Map<string, Ratio>()) {
-      tapes.push(this.tapeBlock(symbol, ratio));
-    }
-    
+    const tapes = Object.entries(state.report ?? {})
+      .map(([symbol, entry]) => this.tapeBlock(symbol, entry))
+      .filter((block): block is string => Boolean(block));
+
     const tape = tapes.length > 0 ? `\n\nTAPE:\n${tapes.join('\n\n')}` : '';
 
     return `INSTRUMENTS:\n${instruments}\n\n${INSTRUCTIONS}${tape}`;
   }
 
-  private tapeBlock(symbol: string, ratio: Ratio): string {
-    const lines = Object.entries(ratio.data).map(
-      ([key, value]) => `${this.formatRatioKey(key)}: ${value}`,
-    );
+  private tapeBlock(symbol: string, report: InstrumentReport): string | null {
+    const lines: string[] = [];
+
+    if (report.quote?.price != null) {
+      lines.push(`Price: ${report.quote.price}`);
+    }
+
+    if (report.ratio?.data) {
+      for (const [key, value] of Object.entries(report.ratio.data)) {
+        lines.push(`${this.formatRatioKey(key)}: ${value}`);
+      }
+    }
+
+    if (lines.length === 0) return null;
     return [symbol, ...lines].join('\n');
   }
 

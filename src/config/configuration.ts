@@ -3,13 +3,9 @@ import { z } from 'zod';
 const envSchema = z.object({
   DATA_SOURCE_BASE_URL: z.string().default(''),
 
-  LLM_API_KEY: z.string().default(''),
-  LLM_MODEL: z.string().min(1),
-
-  OPENAI_COMPATIBLE_BASE_URL: z.string().min(1),
-
-  OPEN_ROUTER_API_KEY: z.string().default(''),
-  OPEN_ROUTER_LLM_TEXT: z.string().min(1).default(''),
+  LLM_PROVIDER_API_KEY: z.string().default(''),
+  LLM_PROVIDER_MODEL: z.string().min(1),
+  LLM_PROVIDER_BASE_URL: z.string().default(''),
 
   PORT: z.coerce.number().int().default(3000),
 });
