@@ -5,8 +5,6 @@ export const SCORE_MIN = -100;
 export const SCORE_MAX = 100;
 export const CONFIDENCE_MIN = 0;
 export const CONFIDENCE_MAX = 100;
-export const GRADING_WINDOW_MIN = 15;
-export const GRADING_WINDOW_MAX = 10_080;
 
 export const FINBERT_INSTRUCTIONS = `
 - When a FINBERT SENTIMENT line is present, treat it as a weak article-level
@@ -28,8 +26,7 @@ Rules:
   big enough to move the index itself.
 - The explanation is the product. Name the mechanism; do not restate the
   headline.
-- gradingWindowMinutes is when the tape should be checked. Match it to how
-  fast this mechanism should show up, not a habit number.
+- Grade for 24-hour impact: rate how this pressures the asset over the next day.
 - When a TAPE block is present: last price, day and 52-week range, 50- and
   200-day averages. Use it to judge whether the name is stretched or washed
   out. If the news and the tape agree, the move may already be priced in;
@@ -40,7 +37,6 @@ ${FINBERT_INSTRUCTIONS}
 - score MUST be a whole integer from -100 to +100 (e.g. -35, 0, 42). Never
   use a -1.0 to +1.0 decimal scale (do not output values like -0.3 or 0.75).
 - confidence MUST be a whole integer from 0 to 100 (e.g. 75, not 0.75).
-- gradingWindowMinutes MUST be a whole integer from 15 to 10080.
 `;
 
 export const assetRatingSchema = z
@@ -69,18 +65,6 @@ export const assetRatingSchema = z
         .describe(
           'One or two sentences naming the mechanism. Must say something the ' +
             'headline does not already say.',
-        ),
-      gradingWindowMinutes: z
-        .number()
-        .int('gradingWindowMinutes must be a whole integer')
-        .transform((value) =>
-          clamp(value, GRADING_WINDOW_MIN, GRADING_WINDOW_MAX, 'gradingWindowMinutes'),
-        )
-        .describe(
-          'Minutes from now until this rating should be graded against the tape. ' +
-            '15–60 for breaking news already moving, 120–480 for the same session, ' +
-            '1440–10080 when the mechanism needs a day or more. Pick a horizon; ' +
-            'do not default every name to the same number.',
         ),
     }),
   )
