@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package quant;
+
+service QuantEngine {
+  rpc Finbert(FinbertRequest) returns (FinbertResponse);
+}
+
+message FinbertRequest {
+  string text = 1;
+}
+
+message FinbertResponse {
+  map<string, float> scores = 1;
+}

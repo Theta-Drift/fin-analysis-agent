@@ -3,6 +3,8 @@ import { z } from 'zod';
 const envSchema = z.object({
   DATA_SOURCE_BASE_URL: z.string().default(''),
 
+  QUANT_ENGINE_GRPC_URL: z.string().default(''),
+
   LLM_PROVIDER_API_KEY: z.string().default(''),
   LLM_PROVIDER_MODEL: z.string().min(1),
   LLM_PROVIDER_BASE_URL: z.string().default(''),
