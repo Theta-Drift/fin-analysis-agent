@@ -6,7 +6,7 @@ import {
 } from '@nestjs/microservices';
 import { join } from 'node:path';
 import { ENV, type Env } from '../config/configuration';
-import { DataSourceClient } from './data/data-source.client';
+import { ApplicationBaseClient } from './application/application-base.client';
 import { LlmProviderAdapter } from './llm/adapter/llm-provider.adapter';
 import { LLM_PROVIDER } from './llm/adapter/llm.provider';
 import { GoogleClient } from './llm/google.client';
@@ -33,7 +33,7 @@ import { QUANT_GRPC, QuantEngineClient } from './quant/quant-engine.client';
     ]),
   ],
   providers: [
-    DataSourceClient,
+    ApplicationBaseClient,
     QuantEngineClient,
     GoogleClient,
     OpenRouterClient,
@@ -41,6 +41,6 @@ import { QUANT_GRPC, QuantEngineClient } from './quant/quant-engine.client';
     { provide: LLM_PROVIDER, useExisting: OpenAICompatibleClient },
     LlmProviderAdapter,
   ],
-  exports: [LlmProviderAdapter, DataSourceClient, QuantEngineClient],
+  exports: [LlmProviderAdapter, ApplicationBaseClient, QuantEngineClient],
 })
 export class ClientsModule {}

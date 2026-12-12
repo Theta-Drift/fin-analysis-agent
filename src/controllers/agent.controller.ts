@@ -27,15 +27,13 @@ export class AgentController {
   @Post('api/v1/rate')
   @HttpCode(HttpStatus.ACCEPTED)
   rate(@Body() body: RateRequest) {
-    this.ratingOrchestrator
-      .rate({
-        articleId: body.article.id,
-        title: body.article.title,
-        body: body.article.body ?? '',
-        instruments: body.instruments,
-        report: body.report ?? {},
-      })
-      .subscribe();
+    this.ratingOrchestrator.rate({
+      articleId: body.article.id,
+      title: body.article.title,
+      body: body.article.body ?? '',
+      instruments: body.instruments,
+      report: body.report ?? {},
+    });
 
     return { status: 'received' };
   }

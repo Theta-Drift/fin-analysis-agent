@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 const envSchema = z.object({
-  DATA_SOURCE_BASE_URL: z.string().default(''),
+  APPLICATION_BASE_URL: z.string().default(''),
 
   QUANT_ENGINE_GRPC_URL: z.string().default(''),
 

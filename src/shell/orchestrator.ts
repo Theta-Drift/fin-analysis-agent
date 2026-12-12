@@ -1,13 +1,25 @@
 import { Injectable } from '@nestjs/common';
-import { Observable } from 'rxjs';
+import { EMPTY, switchMap } from 'rxjs';
+import { ApplicationBaseClient } from '../clients/application/application-base.client';
 import { type GraphInput, RatingGraph } from './graph';
-import { type RatingState } from './state';
 
 @Injectable()
 export class RatingOrchestrator {
-  constructor(private readonly ratingGraph: RatingGraph) {}
+  constructor(
+    private readonly ratingGraph: RatingGraph,
+    private readonly application: ApplicationBaseClient,
+  ) {}
 
-  rate(input: GraphInput): Observable<RatingState> {
-    return this.ratingGraph.invoke(input);
+  rate(input: GraphInput): void {
+    this.ratingGraph
+      .invoke(input)
+      .pipe(
+        switchMap((state) =>
+          state.ratings?.length
+            ? this.application.saveRatings(state.articleId, state.ratings)
+            : EMPTY,
+        ),
+      )
+      .subscribe();
   }
 }
