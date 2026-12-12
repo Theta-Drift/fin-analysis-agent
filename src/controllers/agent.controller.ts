@@ -1,4 +1,11 @@
-import { Body, Controller, Get, Post } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Post,
+} from '@nestjs/common';
 import type { Article, Instrument, InstrumentReport } from '@/interfaces';
 import { RatingOrchestrator } from '../shell/orchestrator';
 
@@ -18,13 +25,18 @@ export class AgentController {
   }
 
   @Post('api/v1/rate')
+  @HttpCode(HttpStatus.ACCEPTED)
   rate(@Body() body: RateRequest) {
-    return this.ratingOrchestrator.rate({
-      articleId: body.article.id,
-      title: body.article.title,
-      body: body.article.body ?? '',
-      instruments: body.instruments,
-      report: body.report ?? {},
-    });
+    this.ratingOrchestrator
+      .rate({
+        articleId: body.article.id,
+        title: body.article.title,
+        body: body.article.body ?? '',
+        instruments: body.instruments,
+        report: body.report ?? {},
+      })
+      .subscribe();
+
+    return { status: 'received' };
   }
 }
