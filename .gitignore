@@ -47,7 +47,8 @@ Thumbs.db
 .cursorignore
 .pnpm-store/
 
-/notes
 .venv
 __pycache__
 *.egg-info
+
+.agents/skills/preferences
