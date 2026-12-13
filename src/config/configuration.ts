@@ -9,7 +9,7 @@ const envSchema = z.object({
   LLM_PROVIDER_MODEL: z.string().min(1),
   LLM_PROVIDER_BASE_URL: z.string().default(''),
 
-  PORT: z.coerce.number().int().default(3000),
+  PORT: z.coerce.number().int().default(3062),
 });
 
 export type Env = z.infer<typeof envSchema>;
