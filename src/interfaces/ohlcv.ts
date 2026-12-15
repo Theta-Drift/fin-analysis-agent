@@ -1,5 +1,5 @@
 export interface Ohlcv {
-  symbol: string;
+  ticker: string;
   timestamp: string;
   open: number;
   high: number;

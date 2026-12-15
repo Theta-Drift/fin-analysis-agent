@@ -1,5 +1,5 @@
 export interface Quote {
-  symbol: string;
+  ticker: string;
   price?: number;
   fetchedAt?: string;
 }

@@ -41,7 +41,7 @@ export class RateNode {
       .join('\n');
 
     const tapes = Object.entries(state.report ?? {})
-      .map(([symbol, entry]) => this.tapeBlock(symbol, entry))
+      .map(([ticker, entry]) => this.tapeBlock(ticker, entry))
       .filter((block): block is string => Boolean(block));
 
     const tape = tapes.length > 0 ? `\n\nTAPE:\n${tapes.join('\n\n')}` : '';
@@ -49,7 +49,7 @@ export class RateNode {
     return `INSTRUMENTS:\n${instruments}\n\n${INSTRUCTIONS}${tape}`;
   }
 
-  private tapeBlock(symbol: string, report: InstrumentReport): string | null {
+  private tapeBlock(ticker: string, report: InstrumentReport): string | null {
     const lines: string[] = [];
 
     if (report.quote?.price != null) {
@@ -63,7 +63,7 @@ export class RateNode {
     }
 
     if (lines.length === 0) return null;
-    return [symbol, ...lines].join('\n');
+    return [ticker, ...lines].join('\n');
   }
 
   private formatRatioKey(key: string): string {

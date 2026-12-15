@@ -1,5 +1,5 @@
 export interface Ratio {
-  symbol: string;
+  ticker: string;
   asOf?: string;
   data: Record<string, number>;
 }
