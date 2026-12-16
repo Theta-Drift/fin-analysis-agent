@@ -1,11 +1,10 @@
-export type AssetClass = 'EQUITY' | 'ETF';
+export type AssetClass = 'EQUITY' | 'ETF' | 'MUTUALFUND';
 
 export interface Instrument {
+  ticker: string;
   assetClass: AssetClass;
-  identifier: string;
-  isin?: string;
-  ticker?: string;
-  name?: string;
-  sector?: string;
-  wkn?: string;
+  name?: string | null;
+  aliases?: string[];
+  exchange?: string | null;
+  currency?: string | null;
 }

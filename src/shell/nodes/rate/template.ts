@@ -27,17 +27,24 @@ Rules:
 - The explanation is the product. Name the mechanism; do not restate the
   headline.
 - Grade for 24-hour impact: rate how this pressures the asset over the next day.
-- When a TAPE block is present: last price, day and 52-week range, 50- and
-  200-day averages. Use it to judge whether the name is stretched or washed
-  out. If the news and the tape agree, the move may already be priced in;
-  if they disagree, the news is fighting the tape. Do not copy the tape's
-  direction as the rating. Do not ignore the news and rate the chart alone.
-  Names without a tape block are still rateable.
+- When a TAPE block is present it lists quote and ratio fields by their
+  field names. Use price, day and 52-week ranges and the 50- and
+  200-day averages to judge whether the name is stretched or washed out. If
+  the news and the tape agree, the move may already be priced in; if they
+  disagree, the news is fighting the tape. Do not copy the tape's direction
+  as the rating. Do not ignore the news and rate the chart alone. Names
+  without a tape block are still rateable.
+- Use the ratio fields to size sensitivity, not direction: high
+  debtToEquity or weak currentRatio/quickRatio amplify rate, credit and
+  funding news; rich trailingPE, priceToSalesTrailing12Months or
+  enterpriseToEbitda amplify disappointments; marketCap tells you how much a
+  given dollar impact matters. debtToEquity, dividendYield and
+  regularMarketChangePercent are already percentages.
 ${FINBERT_INSTRUCTIONS}
 - score MUST be a whole integer from -100 to +100 (e.g. -35, 0, 42). Never
   use a -1.0 to +1.0 decimal scale (do not output values like -0.3 or 0.75).
 - confidence MUST be a whole integer from 0 to 100 (e.g. 75, not 0.75).
-`;
+`.trim();
 
 export const assetRatingSchema = z
   .array(

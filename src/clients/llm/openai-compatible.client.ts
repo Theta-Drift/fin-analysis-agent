@@ -11,7 +11,7 @@ export class OpenAICompatibleClient implements LlmProvider {
 
   constructor(@Inject(ENV) private readonly env: Env) {
     this.client = new OpenAI({
-      apiKey: this.env.LLM_PROVIDER_API_KEY || 'local',
+      apiKey: this.env.LLM_PROVIDER_API_KEY,
       baseURL: this.env.LLM_PROVIDER_BASE_URL,
     });
   }

@@ -36,8 +36,10 @@ export class RateNode {
 
   private systemInstruction(state: RatingState): string {
     const instruments = (state.instruments ?? [])
-      .filter((i) => i.ticker)
-      .map((i) => `- ${i.ticker}: ${i.name}`)
+      .map((i) => {
+        const aliases = i.aliases?.length ? ` (also: ${i.aliases.join(', ')})` : '';
+        return `- ${i.ticker}: ${i.name ?? i.ticker}${aliases}`;
+      })
       .join('\n');
 
     const tapes = Object.entries(state.report ?? {})
@@ -50,27 +52,11 @@ export class RateNode {
   }
 
   private tapeBlock(ticker: string, report: InstrumentReport): string | null {
-    const lines: string[] = [];
-
-    if (report.quote?.price != null) {
-      lines.push(`Price: ${report.quote.price}`);
-    }
-
-    if (report.ratio?.data) {
-      for (const [key, value] of Object.entries(report.ratio.data)) {
-        lines.push(`${this.formatRatioKey(key)}: ${value}`);
-      }
-    }
+    const lines = Object.entries({ ...report.ratio, ...report.quote })
+      .filter(([key, value]) => value != null && key !== 'ticker' && key !== 'fetchedAt')
+      .map(([key, value]) => `${key}: ${value}`);
 
     if (lines.length === 0) return null;
     return [ticker, ...lines].join('\n');
-  }
-
-  private formatRatioKey(key: string): string {
-    return key
-      .replace(/TTM$/, ' Trailing Twelve Months')
-      .replace(/([a-z])([A-Z])/g, '$1 $2')
-      .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
-      .replace(/^./, (char) => char.toUpperCase());
   }
 }
