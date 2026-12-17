@@ -3,6 +3,7 @@ import { ConfigModule } from '@nestjs/config';
 import { validateEnv } from './config/configuration';
 import { EnvModule } from './config/env.module';
 import { ControllersModule } from './controllers/controllers.module';
+import { MetricsModule } from './metrics';
 
 @Module({
   imports: [
@@ -13,6 +14,7 @@ import { ControllersModule } from './controllers/controllers.module';
       validate: validateEnv,
     }),
     EnvModule,
+    MetricsModule,
     ControllersModule,
   ],
 })
