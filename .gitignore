@@ -50,5 +50,3 @@ Thumbs.db
 .venv
 __pycache__
 *.egg-info
-
-.agents/skills/preferences
